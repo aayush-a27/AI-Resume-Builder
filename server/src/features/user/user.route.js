@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import { body } from 'express-validator';
+import { protect } from '../../middleware/authMiddleware.js';
+import { validate } from '../../middleware/validateMiddleware.js';
+import { asyncHandler } from '../../utils/asyncHandler.js';
+import { getProfile, updateProfile } from './user.controller.js';
+const router=Router();
+router.use(protect);
+router.get('/me',asyncHandler(getProfile));
+router.patch('/me',[body('name').optional().trim().isLength({min:2,max:80})],validate,asyncHandler(updateProfile));
+export default router;

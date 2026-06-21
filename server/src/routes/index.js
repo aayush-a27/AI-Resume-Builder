@@ -1,0 +1,15 @@
+import { Router } from 'express';
+import authRoutes from '../features/auth/auth.route.js';
+import userRoutes from '../features/user/user.route.js';
+import resumeRoutes from '../features/resume/resume.route.js';
+import uploadRoutes from '../features/upload/upload.route.js';
+import aiRoutes from '../features/ai/ai.route.js';
+import templateRoutes from '../features/template/template.route.js';
+const router=Router();
+router.use('/auth',authRoutes);
+router.use('/users',userRoutes);
+router.use('/resumes',resumeRoutes);
+router.use('/uploads',uploadRoutes);
+router.use('/ai',aiRoutes);
+router.use('/templates',templateRoutes);
+export default router;

@@ -21,7 +21,9 @@ export function AuthProvider({ children }) {
         const response = await api.get('/auth/me');
         setUser(response.data);
       } catch (error) {
-        Cookies.remove('resumind_token');
+        if (error?.status === 401 || error?.response?.status === 401) {
+          Cookies.remove('resumind_token');
+        }
         setUser(null);
       } finally {
         setLoading(false);
